@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandra Prakash — AI Trainer Portfolio</title>
+<meta name="claude:search" content="Portfolio site for Chandra Prakash, an AI model-evaluation trainer and data analyst specializing in mathematics, statistics, and Python. Shows AI-training experience, data-analyst work, and three GitHub benchmark projects (statistics, optimization, numerical methods) each with a task prompt, reference solution, and grading rubric. Clean single-page résumé-style layout with a project showcase and contact section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181f;
+    --ink-soft:#4b5563;
+    --ink-faint:#8992a3;
+    --bg:#fbfaf8;
+    --panel:#ffffff;
+    --line:#e7e4dd;
+    --accent:#2f5d50;
+    --accent-soft:#e7efec;
+    --accent-ink:#1f4338;
+    --warn-bg:#fdf2ec;
+    --warn-line:#f0d9c6;
+    --warn-ink:#8a4b1f;
+    --radius:14px;
+    --max:880px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+
+  /* HEADER */
+  header.hero{
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(32px,5vw,46px);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    margin:0 0 10px;
+  }
+  .role{
+    font-size:19px;
+    color:var(--ink-soft);
+    font-weight:500;
+    margin:0 0 24px;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pill{
+    font-size:14px;
+    color:var(--ink);
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:border-color .15s, transform .15s;
+  }
+  .pill:hover{border-color:var(--accent); transform:translateY(-1px);}
+  .pill svg{width:15px;height:15px;flex:none;}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 22px;
+  }
+
+  /* ABOUT */
+  .about-text{font-size:16.5px;color:var(--ink-soft);max-width:68ch;}
+  .about-text strong{color:var(--ink);}
+
+  .callout{
+    margin-top:22px;
+    background:var(--accent-soft);
+    border:1px solid #d7e5df;
+    border-radius:var(--radius);
+    padding:18px 20px;
+    font-size:15px;
+    color:var(--accent-ink);
+  }
+  .callout b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+
+  /* EXPERIENCE */
+  .job{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:18px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .job:first-of-type{border-top:none;}
+  .job-period{font-size:13px;color:var(--ink-faint);font-weight:600;padding-top:3px;}
+  .job-title{font-size:17px;font-weight:700;margin:0 0 2px;}
+  .job-org{font-size:14.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .job ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:15px;}
+  .job li{margin-bottom:6px;}
+  @media (max-width:620px){
+    .job{grid-template-columns:1fr;gap:4px;}
+  }
+
+  /* PROJECTS */
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px;
+    margin-bottom:18px;
+  }
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .project-title{font-size:17px;font-weight:700;margin:0;}
+  .project-domain{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .project-desc{font-size:15px;color:var(--ink-soft);margin:0 0 14px;}
+  .project-result{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    background:#f4f2ee;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    color:#30343c;
+    margin:0 0 14px;
+    white-space:pre-wrap;
+  }
+  .project-link{
+    font-size:14px;
+    font-weight:600;
+    color:var(--accent-ink);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .project-link:hover{text-decoration:underline;}
+  .project-link svg{width:14px;height:14px;}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media (max-width:620px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-group h3{font-size:14px;font-weight:700;margin:0 0 10px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:13px;
+    background:#f1efea;
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:8px;
+    color:var(--ink-soft);
+  }
+
+  /* EDUCATION */
+  .edu-item{margin-bottom:16px;}
+  .edu-title{font-weight:700;font-size:15.5px;margin:0 0 2px;}
+  .edu-sub{font-size:14px;color:var(--ink-faint);margin:0 0 6px;}
+  .edu-desc{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  /* FOOTER / CONTACT */
+  footer{padding:52px 0 72px;text-align:center;}
+  footer h2{text-align:center;}
+  .cta-email{
+    font-size:24px;
+    font-weight:700;
+    color:var(--accent-ink);
+    text-decoration:none;
+    word-break:break-word;
+  }
+  .footer-sub{color:var(--ink-soft);font-size:15px;margin-top:14px;}
+  .footer-links{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Available immediately · Remote</span>
+    <h1>Chandra Prakash</h1>
+    <p class="role">AI Trainer &amp; Data Analyst — Mathematics, Statistics &amp; Python</p>
+    <div class="contact-row">
+      <a class="pill" href="mailto:selinofoto14@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+        selinofoto14@gmail.com
+      </a>
+      <a class="pill" href="https://github.com/Chandra-Prkash" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.66.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        github.com/Chandra-Prkash
+      </a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="about-text">
+      I'm completing a <strong>B.Sc. in Mathematical Computing</strong> and working as a Generalist on
+      <strong>Outlier</strong>, an AI-training platform, where I've completed <strong>126 tasks</strong> reviewing,
+      ranking, and writing justifications for AI-generated responses — building hands-on judgment about where
+      models go wrong and how to document it clearly. Alongside that, I work as a <strong>data analyst at
+      Instakart</strong>, using Python (Pandas, NumPy) to build ETL pipelines and dashboards that turn raw
+      operational data into decisions for a 116-person delivery team.
+    </p>
+    <p class="about-text" style="margin-top:14px;">
+      To apply that same evaluation discipline specifically to mathematics, statistics, and optimization, I built
+      three self-contained benchmark projects — each one is a task prompt, a verified reference solution, and an
+      automated grading rubric that scores a candidate answer and explains exactly why it's right or wrong.
+    </p>
+    <div class="callout">
+      <b>Why this fits the role</b>
+      The job asks for people who can write challenging technical tasks, build reference solutions, and catch
+      logical errors, invalid assumptions, and numerical instability in model-generated work. That's the same
+      skill I already practice day to day at Outlier — just applied to writing and composition there, and to
+      quantitative problems here. The projects below are an attempt to show that transfer directly, in working code.
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-period">Oct 2026 – Present</div>
+      <div>
+        <p class="job-title">Generalist</p>
+        <p class="job-org">Outlier (AI Training Platform) · Remote</p>
+        <ul>
+          <li>Completed 126 tasks training and evaluating AI language models: writing, reviewing, and refining prompts and responses.</li>
+          <li>Ran structured A/B comparisons of AI-generated outputs, ranking for accuracy, clarity, reasoning quality, and instruction-following.</li>
+          <li>Wrote clear, specific justifications for every rating and edit — the same skill this role calls "establishing objective standards for correct solutions," applied in a different domain.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-period">Aug 2025 – Aug 2026</div>
+      <div>
+        <p class="job-title">Data Analyst</p>
+        <p class="job-org">Instakart Private Limited</p>
+        <ul>
+          <li>Analyzed delivery performance data for a 116-agent team handling 1,000+ parcels/week.</li>
+          <li>Built Python (Pandas) ETL pipelines that cut manual reporting time by 30%.</li>
+          <li>Designed automated Google Sheets dashboards used for real operational decisions.</li>
+          <li>Used data-driven analysis to lift delivery conversion to 85% and cut operational risk by 15%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Projects — AI-Training Task Benchmarks</h2>
+
+    <div class="project-card">
+      <div class="project-head">
+        <p class="project-title">A/B Test Statistical Inference Benchmark</p>
+        <span class="project-domain">Hypothesis testing</span>
+      </div>
+      <p class="project-desc">
+        A two-proportion A/B test task with a full reference solution (z-test, Wilson CI, power calculation) and an
+        automated grader that scores a model's answer and flags specific failures — like treating statistical
+        significance as proof the test was adequately powered for the actual target effect size.
+      </p>
+      <div class="project-result">Lift: +1.31%  ·  p = 0.0255  ·  95% CI [+0.16%, +2.46%]
+Required n/group for 80% power @ 2pp MDE: 2,876  ·  Actual n/group: ~4,100 → adequately powered</div>
+      <a class="project-link" href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/01-ab-test-stats" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        View solution.py + grader.py on GitHub
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <p class="project-title">Production-Mix Optimization (Linear Programming)</p>
+        <span class="project-domain">Optimization</span>
+      </div>
+      <p class="project-desc">
+        A linear-programming task solved with SciPy, including a grader that re-solves a model's own formulation to
+        catch silent transcription errors — cases where a model's math is internally consistent but answers the
+        wrong problem because of a sign or coefficient slip.
+      </p>
+      <div class="project-result">Optimal mix: A = 20 units, B = 15 units  ·  Max profit = $850
+Both constraints binding (labor: 100 hrs, material: 90 units)</div>
+      <a class="project-link" href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/02-optimization-lp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        View solution.py + grader.py on GitHub
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <p class="project-title">Numerical Integration Stability Benchmark</p>
+        <span class="project-domain">Numerical analysis</span>
+      </div>
+      <p class="project-desc">
+        An integral with a built-in singularity, used to show exactly how and why a naive fixed-step method fails
+        while adaptive quadrature succeeds — plus a grader that checks whether a model's self-reported error
+        estimate is actually honest, not just confident.
+      </p>
+      <div class="project-result">Adaptive quadrature error: 1.5e-15  (passes 4-decimal accuracy requirement)
+Naive fixed-step Simpson's (n=1000) error: 0.294 — 29% off, despite 1000 points</div>
+      <a class="project-link" href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/03-numerical-methods" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        View solution.py + grader.py on GitHub
+      </a>
+    </div>
+
+    <a class="project-link" href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks" target="_blank" rel="noopener" style="font-size:15px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      View the full repository on GitHub
+    </a>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span>
+          <span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Statistics &amp; Math</h3>
+        <div class="tag-row">
+          <span class="tag">Hypothesis testing</span><span class="tag">Confidence intervals</span>
+          <span class="tag">Power analysis</span><span class="tag">Linear programming</span>
+          <span class="tag">Numerical methods</span><span class="tag">Probability</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI Training &amp; Evaluation</h3>
+        <div class="tag-row">
+          <span class="tag">Task design</span><span class="tag">Reference solutions</span>
+          <span class="tag">Grading rubrics</span><span class="tag">A/B response comparison</span>
+          <span class="tag">Error documentation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="tag-row">
+          <span class="tag">Jupyter</span><span class="tag">Git / GitHub</span>
+          <span class="tag">Google Sheets</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-item">
+      <p class="edu-title">B.Sc. in Mathematical Computing <span style="color:var(--ink-faint);font-weight:500;">(in progress, 2025–2029)</span></p>
+      <p class="edu-sub">Markham College of Commerce (MCC), Hazaribag, Jharkhand</p>
+    </div>
+    <div class="edu-item">
+      <p class="edu-title">The Ultimate Data Science Course</p>
+      <p class="edu-desc">Python for data science, Pandas/NumPy, Matplotlib/Seaborn, core statistics and probability, real-world data-cleaning projects.</p>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Get in touch</h2>
+    <a class="cta-email" href="mailto:selinofoto14@gmail.com">selinofoto14@gmail.com</a>
+    <p class="footer-sub">Open to AI-training work in mathematics, statistics, and optimization — available to start immediately.</p>
+    <div class="footer-links">
+      <a class="pill" href="https://github.com/Chandra-Prkash" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
