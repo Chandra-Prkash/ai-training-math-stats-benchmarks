@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-benchmarks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - name: Run reference solutions
+        run: |
+          for d in 01-ab-test-stats 02-optimization-lp 03-numerical-methods; do
+            (cd "$d" && python solution.py)
+          done
+      - name: Run graders
+        # Each grader scores a deliberately flawed example answer and prints
+        # its FAIL lines on purpose. The step fails only on a crash.
+        run: |
+          for d in 01-ab-test-stats 02-optimization-lp 03-numerical-methods; do
+            (cd "$d" && python grader.py)
+          done
