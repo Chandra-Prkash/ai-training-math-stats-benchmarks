@@ -29,7 +29,7 @@ It builds directly on real A/B-testing and response-evaluation work done at Outl
 ## How to run
 
 ```bash
-pip install numpy scipy statsmodels
+pip install numpy scipy
 python solution.py
 python grader.py
 ```
