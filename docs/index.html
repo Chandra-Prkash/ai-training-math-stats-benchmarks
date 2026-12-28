@@ -194,7 +194,7 @@
 
     <div class="stats">
       <div class="stat"><div class="num">126</div><div class="label">AI-evaluation tasks completed (Outlier)</div></div>
-      <div class="stat"><div class="num">7</div><div class="label">Public Python projects, checked automatically</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">Public Python projects, checked automatically</div></div>
       <div class="stat"><div class="num">30%</div><div class="label">Reporting time cut with Python ETL</div></div>
       <div class="stat"><div class="num">3</div><div class="label">AI evaluation projects</div></div>
     </div>
@@ -259,6 +259,23 @@ Passed <span class="v">3 of 5</span> (60.0%)
 <span class="c"># rater agreement</span>
 <span class="k">percent agreement</span>  75.0%
 <span class="k">cohen kappa</span>        <span class="v">0.500</span></div>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="tag">Machine learning · SQL</span>
+          <h3>Customer Churn Prediction</h3>
+          <p>Predicts which of 23,500 customers will stop buying in the next six months. SQL handles cleaning, cohorts, segments and features, and scikit-learn models are tested on a later time period.</p>
+          <p>I found and fixed an overlap between the training and test periods. Without it, gradient boosting dropped from first place to below a simple rule.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/customer-churn-rfm-sql">View project →</a></div>
+        </div>
+        <div class="result"><span class="c"># ROC-AUC, later period</span>
+<span class="k">days since last order</span>   0.795
+<span class="k">gradient boosting</span>       0.794
+<span class="k">logistic regression</span>     <span class="v">0.805</span>
+<span class="c"># actual churn</span>
+<span class="k">riskiest 10%</span>            <span class="v">93%</span>
+<span class="k">safest 10%</span>              <span class="v">26%</span></div>
       </article>
 
       <article class="project">
