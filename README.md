@@ -23,6 +23,5 @@ is a hypothetical.
 
 Built by Chandra Prakash — B.Sc. Mathematical Computing (in progress), with hands-on AI model
 evaluation experience (126 completed tasks ranking/grading model outputs for accuracy and
-reasoning quality) and applied Python/Pandas data-analysis experience in a production
-delivery-operations setting. Full background: see the portfolio site linked from the GitHub
+reasoning quality) and applied Python/Pandas data-analysis experience. Full background: see the portfolio site linked from the GitHub
 profile README.

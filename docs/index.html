@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chandra Prakash | AI Trainer · Mathematics & Statistics</title>
-<meta name="description" content="Chandra Prakash: AI trainer and data analyst in mathematics, statistics, and Python. Verified benchmark projects with reference solutions and grading rubrics.">
+<title>Chandra Prakash | Data Scientist · AI Evaluation</title>
+<meta name="description" content="Chandra Prakash: data scientist focused on AI evaluation, statistics and Python. Open-source tools for grading model answers and testing data claims.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -116,7 +116,7 @@
   .result {
     background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 20px;
     font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.75;
-    align-self: start;
+    align-self: start; white-space: pre-wrap;
   }
   .result .k { color: #93c5fd; }
   .result .v { color: #86efac; }
@@ -184,19 +184,19 @@
   <div class="wrap">
     <div class="status">Available immediately · Remote</div>
     <h1>Chandra Prakash</h1>
-    <div class="title">AI Trainer · Mathematics, Statistics &amp; Python</div>
-    <p class="lead">I build and check technical tasks for AI models. My focus is statistics, optimization, and numerical methods, with each task backed by a reproducible reference solution and an automated grader.</p>
+    <div class="title">Data Scientist · AI Evaluation, Statistics &amp; Python</div>
+    <p class="lead">I test whether AI models, and the numbers behind them, can be trusted. I build Python tools that grade model answers, check statistical claims and find problems in data.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View projects</a>
-      <a class="btn" href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks">GitHub repository</a>
+      <a class="btn" href="https://github.com/Chandra-Prkash">GitHub</a>
       <a class="btn" href="mailto:selinofoto14@gmail.com">Email me</a>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="num">126</div><div class="label">AI-evaluation tasks completed (Outlier)</div></div>
-      <div class="stat"><div class="num">3</div><div class="label">Reproducible benchmark projects</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Public Python projects, checked automatically</div></div>
       <div class="stat"><div class="num">30%</div><div class="label">Reporting time cut with Python ETL</div></div>
-      <div class="stat"><div class="num">116</div><div class="label">Delivery agents in the team I supported</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">AI evaluation projects with automatic graders</div></div>
     </div>
   </div>
 </header>
@@ -205,13 +205,13 @@
   <div class="wrap about-grid">
     <div>
       <div class="eyebrow">About</div>
-      <h2>Rigorous evaluation of technical work</h2>
+      <h2>Data science with an AI evaluation focus</h2>
       <p>I am completing a <strong>B.Sc. in Mathematical Computing</strong> and work as a <strong>Generalist on Outlier</strong>, an AI-training platform. There I have completed <strong>126 tasks</strong> reviewing, ranking, and writing justifications for AI-generated responses, which trained me to spot where models go wrong and document it clearly.</p>
-      <p>Alongside that, I work as a <strong>data analyst at Instakart</strong>, using Python (Pandas, NumPy) to build ETL pipelines and dashboards that turn raw operational data into decisions for a 116-person delivery team.</p>
-      <p>To apply the same evaluation discipline to mathematics and statistics, I built three self-contained benchmark projects. Each one includes a task specification, a reference solution, and a grader that scores a model's answer and flags specific failure modes.</p>
+      <p>I apply the same discipline to data. My projects grade model answers, plan A/B tests and detect anomalies, and they report where the method fails as well as where it works.</p>
+      <p>Before this I spent a year in operations, where I built Python (Pandas) pipelines and reporting dashboards.</p>
     </div>
     <aside class="fit">
-      <h3>Fit for this role</h3>
+      <h3>What I bring</h3>
       <ul>
         <li>Paid AI-training and evaluation experience</li>
         <li>Python for numerical and statistical computing</li>
@@ -226,10 +226,25 @@
 <section class="projects" id="projects">
   <div class="wrap">
     <div class="eyebrow">Projects</div>
-    <h2>AI-training task benchmarks</h2>
-    <p class="lead">Each project mirrors the job's core workflow: write a task, produce a verified reference solution, and build a rubric that catches model errors. The results below are from running the code.</p>
+    <h2>AI evaluation and data science</h2>
+    <p class="lead">Tools and benchmarks for judging AI answers and data claims. The results below are from running the code.</p>
 
     <div class="project-grid">
+      <article class="project">
+        <div>
+          <span class="tag">AI evaluation</span>
+          <h3>LLM Evaluation Harness</h3>
+          <p>Grades model answers with explicit checks (exact, numeric, contains, regex) and measures how well two human raters agree. Cohen's kappa corrects for agreement that would happen by chance, so a vague rubric shows up early.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/llm-eval-harness">View project →</a></div>
+        </div>
+        <div class="result"><span class="c"># example run</span>
+Passed <span class="v">3 of 5</span> (60.0%)
+
+<span class="c"># rater agreement</span>
+<span class="k">percent agreement</span>  75.0%
+<span class="k">cohen kappa</span>        <span class="v">0.500</span></div>
+      </article>
+
       <article class="project">
         <div>
           <span class="tag">Hypothesis testing</span>
@@ -238,16 +253,14 @@
           <p>A sample flawed answer scored 4 of 7, failing on the p-value mismatch and the missing power discussion.</p>
           <div class="links"><a href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/01-ab-test-stats">View project →</a></div>
         </div>
-        <div class="result">
-<span class="c"># solution.py output</span>
+        <div class="result"><span class="c"># solution.py output</span>
 <span class="k">control</span>    6.9660%  (n=4120)
 <span class="k">treatment</span>  8.2742%  (n=4085)
 <span class="k">lift</span>       <span class="v">+1.3082 pp</span>
 <span class="k">z</span> = 2.233   <span class="k">p</span> = <span class="v">0.0255</span>
 <span class="k">95% CI</span>     [+0.16%, +2.46%]
 <span class="k">significant</span> <span class="v">Yes</span>
-<span class="k">powered</span>     <span class="v">Yes</span>  (need 2876/grp)
-        </div>
+<span class="k">powered</span>     <span class="v">Yes</span>  (need 2876/grp)</div>
       </article>
 
       <article class="project">
@@ -258,14 +271,12 @@
           <p>A flawed formulation with one transposed coefficient scored 2 of 5.</p>
           <div class="links"><a href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/02-optimization-lp">View project →</a></div>
         </div>
-        <div class="result">
-<span class="c"># solve_production_mix()</span>
+        <div class="result"><span class="c"># solve_production_mix()</span>
 <span class="k">maximize</span>  20A + 30B
 <span class="k">labor</span>     2A + 4B <= 100  <span class="c">(binding)</span>
 <span class="k">material</span>  3A + 2B <= 90   <span class="c">(binding)</span>
 <span class="k">A</span> = <span class="v">20.000</span>   <span class="k">B</span> = <span class="v">15.000</span>
-<span class="k">profit</span> = <span class="v">$850.00</span>
-        </div>
+<span class="k">profit</span> = <span class="v">$850.00</span></div>
       </article>
 
       <article class="project">
@@ -276,12 +287,38 @@
           <p>A uniform-grid Simpson's rule with 1,000 points is 29% off, and the grader flags it. Adaptive quadrature is accurate to about 1.6e-15.</p>
           <div class="links"><a href="https://github.com/Chandra-Prkash/ai-training-math-stats-benchmarks/tree/main/03-numerical-methods">View project →</a></div>
         </div>
-        <div class="result">
-<span class="c"># adaptive vs. naive</span>
+        <div class="result"><span class="c"># adaptive vs. naive</span>
 <span class="k">adaptive</span>  2.000000   err <span class="v">1.6e-15</span>
 <span class="k">naive</span>     2.293797   err <span class="v">0.2938</span>
-<span class="k">grader</span>    adaptive <span class="v">4/4</span>   naive <span class="v">2/4</span>
+<span class="k">grader</span>    adaptive <span class="v">4/4</span>   naive <span class="v">2/4</span></div>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="tag">Anomaly detection</span>
+          <h3>Failed Delivery Audit</h3>
+          <p>Flags delivery records that look false and gives the evidence for each one. It uses explainable rules and a Fisher exact test with false discovery rate control. The README shows how accuracy falls as the data gets thinner.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/ndr-audit">View project →</a></div>
         </div>
+        <div class="result"><span class="c"># simulated data, full coverage</span>
+<span class="k">flags that are right</span>  <span class="v">75%</span>
+<span class="k">fakes caught</span>          <span class="v">79%</span>
+<span class="c"># at 20% coverage</span>
+<span class="k">fakes caught</span>          <span class="v">6%</span></div>
+      </article>
+
+      <article class="project">
+        <div>
+          <span class="tag">Experimentation</span>
+          <h3>A/B Test Planner</h3>
+          <p>Calculates sample size, power and a confidence interval for the lift. It warns when a significant result comes from a test too small to trust.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/abtest-planner">View project →</a></div>
+        </div>
+        <div class="result"><span class="c"># 10% to 12%, 80% power</span>
+<span class="k">sample size</span>  <span class="v">3,841</span> per group
+
+<span class="c"># same lift, 1,000 per group</span>
+<span class="k">power</span>        <span class="v">29.8%</span></div>
       </article>
     </div>
   </div>
@@ -309,9 +346,8 @@
           <h3>Assistant</h3>
           <div class="org">Instakart Private Limited</div>
           <ul>
-            <li>Analyzed delivery performance for a 116-agent team handling 1,000+ parcels per week, tracking FAC, OR, CN, and RF metrics.</li>
             <li>Built Python (Pandas) ETL pipelines that cut manual reporting time by 30%.</li>
-            <li>Designed automated Google Sheets dashboards and helped lift delivery conversion to 85% and cut operational risk by 15%.</li>
+            <li>Designed automated performance dashboards in Google Sheets for a 116-person team.</li>
           </ul>
         </div>
       </div>
@@ -364,8 +400,8 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="eyebrow" style="color:#818cf8">Contact</div>
-    <h2>Let's talk about the role</h2>
-    <p>I am available to start immediately on remote, flexible-schedule AI-training work in mathematics, statistics, and optimization.</p>
+    <h2>Let's talk</h2>
+    <p>I am open to remote data scientist and AI evaluation roles and can start immediately.</p>
     <div class="btns" style="justify-content:center">
       <a class="btn" href="mailto:selinofoto14@gmail.com">selinofoto14@gmail.com</a>
       <a class="btn ghost" href="https://github.com/Chandra-Prkash">GitHub: Chandra-Prkash</a>
