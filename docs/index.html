@@ -194,9 +194,9 @@
 
     <div class="stats">
       <div class="stat"><div class="num">126</div><div class="label">AI-evaluation tasks completed (Outlier)</div></div>
-      <div class="stat"><div class="num">6</div><div class="label">Public Python projects, checked automatically</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Public Python projects, checked automatically</div></div>
       <div class="stat"><div class="num">30%</div><div class="label">Reporting time cut with Python ETL</div></div>
-      <div class="stat"><div class="num">2</div><div class="label">AI evaluation projects with automatic graders</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">AI evaluation projects</div></div>
     </div>
   </div>
 </header>
@@ -230,6 +230,22 @@
     <p class="lead">Tools and benchmarks for judging AI answers and data claims. The results below are from running the code.</p>
 
     <div class="project-grid">
+      <article class="project">
+        <div>
+          <span class="tag">AI evaluation · Case study</span>
+          <h3>Can you trust an AI judge?</h3>
+          <p>Teams use one AI model to score another. I compared GPT-4's verdicts with those of 65 human raters. It agrees with a human as often as two humans agree with each other, but it favours its own answers and leans towards longer ones.</p>
+          <p>Intervals resample whole questions, and a correction for noisy human votes stops a fair judge from looking biased.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/llm-judge-audit">View project →</a></div>
+        </div>
+        <div class="result"><span class="c"># GPT-4 as judge, MT-Bench</span>
+<span class="k">agrees with a human</span>     <span class="v">67%</span>
+<span class="k">two humans agree</span>        <span class="v">67%</span>
+<span class="k">verdict flips on swap</span>   <span class="v">16%</span>
+<span class="c"># GPT-4's own win rate</span>
+<span class="k">judged by itself</span>        <span class="v">94%</span>
+<span class="k">judged by humans</span>        <span class="v">82%</span></div>
+      </article>
       <article class="project">
         <div>
           <span class="tag">AI evaluation</span>
