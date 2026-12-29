@@ -264,6 +264,20 @@ Passed <span class="v">3 of 5</span> (60.0%)
 
       <article class="project">
         <div>
+          <span class="tag">Machine learning · Open-source tool</span>
+          <h3>splitleak</h3>
+          <p>Catches leakage between training and test data that comparing dates misses: outcomes that are only decided after testing begins. It also flags copied rows and columns that give away the answer.</p>
+          <p>Built after I found this leak in my own churn model.</p>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/splitleak">View project →</a></div>
+        </div>
+        <div class="result"><span class="c"># churn model, first version</span>
+<span class="k">training snapshot</span>   30 Sep 1997
+<span class="k">test snapshot</span>       31 Dec 1997
+<span class="k">outcome overlap</span>     <span class="v">89 days</span></div>
+      </article>
+
+      <article class="project">
+        <div>
           <span class="tag">Machine learning · SQL</span>
           <h3>Customer Churn Prediction</h3>
           <p>Predicts which of 23,500 customers will stop buying in the next six months. SQL handles cleaning, cohorts, segments and features, and scikit-learn models are tested on a later time period.</p>
