@@ -113,6 +113,7 @@
   .project h3 { font-size: 22px; margin-bottom: 10px; }
   .project p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
   .project .links { margin-top: 16px; font-size: 14px; font-weight: 600; }
+  .project .links a + a { margin-left: 18px; }
   .result {
     background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 20px;
     font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.75;
@@ -267,7 +268,7 @@ Passed <span class="v">3 of 5</span> (60.0%)
           <h3>Customer Churn Prediction</h3>
           <p>Predicts which of 23,500 customers will stop buying in the next six months. SQL handles cleaning, cohorts, segments and features, and scikit-learn models are tested on a later time period.</p>
           <p>I found and fixed an overlap between the training and test periods. Without it, gradient boosting dropped from first place to below a simple rule.</p>
-          <div class="links"><a href="https://github.com/Chandra-Prkash/customer-churn-rfm-sql">View project →</a></div>
+          <div class="links"><a href="https://github.com/Chandra-Prkash/customer-churn-rfm-sql">View project →</a><a href="https://chandra-prkash-customer-churn-rfm-sql-app-d7p56c.streamlit.app/">Live app →</a></div>
         </div>
         <div class="result"><span class="c"># ROC-AUC, later period</span>
 <span class="k">days since last order</span>   0.795
